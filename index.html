@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Gym Progress Tracker</title>
+
+  <!-- Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0b0f0e" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Gym Tracker" />
+
+  <!-- App CSS -->
+  <link rel="stylesheet" href="css/common.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/workouts.css" />
+  <link rel="stylesheet" href="css/routines.css" />
+  <link rel="stylesheet" href="css/progress.css" />
+</head>
+<body>
+
+  <!-- ================= AUTH VIEW ================= -->
+  <section id="auth-view" class="auth-view">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <i class="fa-solid fa-dumbbell"></i>
+        <h1>Gym Tracker</h1>
+      </div>
+      <p class="auth-subtitle">Sign in to continue</p>
+
+      <form id="login-form" class="auth-form" novalidate>
+        <label class="field">
+          <span class="field-label">Email</span>
+          <input id="login-email" type="email" autocomplete="username" required />
+        </label>
+
+        <label class="field">
+          <span class="field-label">Password</span>
+          <input id="login-password" type="password" autocomplete="current-password" required />
+        </label>
+
+        <p id="login-error" class="auth-error" role="alert" hidden></p>
+
+        <button id="login-submit" type="submit" class="btn btn-primary btn-block">
+          Sign In
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= APP SHELL ================= -->
+  <div id="app-shell" class="app-shell" hidden>
+
+    <nav id="app-nav" class="app-nav" aria-label="Main navigation">
+      <button class="nav-item is-active" data-page="dashboard">
+        <i class="fa-solid fa-gauge-high"></i><span>Dashboard</span>
+      </button>
+      <button class="nav-item" data-page="workouts">
+        <i class="fa-solid fa-dumbbell"></i><span>Workouts</span>
+      </button>
+      <button class="nav-item" data-page="routines">
+        <i class="fa-solid fa-list-check"></i><span>Routines</span>
+      </button>
+      <button class="nav-item" data-page="progress">
+        <i class="fa-solid fa-chart-line"></i><span>Progress</span>
+      </button>
+      <button id="logout-btn" class="nav-item nav-item--logout" type="button">
+        <i class="fa-solid fa-right-from-bracket"></i><span>Log out</span>
+      </button>
+    </nav>
+
+    <main class="app-main">
+      <section id="page-dashboard" class="page is-active" data-page="dashboard"></section>
+      <section id="page-workouts" class="page" data-page="workouts" hidden></section>
+      <section id="page-routines" class="page" data-page="routines" hidden></section>
+      <section id="page-progress" class="page" data-page="progress" hidden></section>
+    </main>
+
+  </div>
+
+  <!-- ================= SCRIPTS ================= -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/modules/common.js"></script>
+  <script src="js/modules/toast.js"></script>
+  <script src="js/modules/modal.js"></script>
+  <script src="js/modules/navigation.js"></script>
+  <script src="js/modules/progress-calc.js"></script>
+  <script src="js/database/exercises.js"></script>
+  <script src="js/database/routines.js"></script>
+  <script src="js/database/workouts.js"></script>
+  <script src="js/database/body-weight.js"></script>
+  <script src="js/pages/dashboard.js"></script>
+  <script src="js/pages/workouts.js"></script>
+  <script src="js/pages/routines.js"></script>
+  <script src="js/pages/progress.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

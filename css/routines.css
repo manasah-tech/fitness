@@ -1,0 +1,186 @@
+/* ============================================================
+   routines.css — routines page
+   ============================================================ */
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-4);
+}
+.page-title { font-size: var(--fs-lg); font-weight: 700; }
+
+/* ---------- Section ---------- */
+.section { margin-bottom: var(--sp-6); }
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-3);
+}
+.section-title { font-size: var(--fs-md); font-weight: 600; }
+
+/* ---------- Filter chips ---------- */
+.filter-row {
+  display: flex;
+  gap: var(--sp-2);
+  overflow-x: auto;
+  padding-bottom: var(--sp-1);
+  margin-bottom: var(--sp-4);
+  scrollbar-width: none;
+}
+.filter-row::-webkit-scrollbar { display: none; }
+
+.chip {
+  flex: 0 0 auto;
+  padding: 6px 12px;
+  border-radius: var(--r-full);
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  cursor: pointer;
+  transition: color var(--transition), border-color var(--transition), background var(--transition);
+}
+.chip:hover { color: var(--text); }
+.chip.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+}
+
+/* ---------- Exercise list ---------- */
+.exercise-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.exercise-item {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+}
+.exercise-item-main { flex: 1; min-width: 0; }
+.exercise-name {
+  font-weight: 600;
+  font-size: var(--fs-md);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.exercise-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-top: 2px;
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+.exercise-target { color: var(--accent); font-weight: 600; }
+
+/* ---------- Item action buttons ---------- */
+.item-actions {
+  display: flex;
+  gap: var(--sp-1);
+  flex: 0 0 auto;
+}
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color var(--transition), border-color var(--transition), background var(--transition);
+}
+.icon-btn:hover { color: var(--text); background: var(--surface-hover); }
+.icon-btn--danger:hover { color: var(--danger); border-color: rgba(239,68,68,.4); }
+.icon-btn:disabled { opacity: .5; cursor: not-allowed; }
+
+/* ---------- Routine list ---------- */
+.routine-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+.routine-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  width: 100%;
+  padding: var(--sp-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  color: var(--text);
+  font-size: var(--fs-md);
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition);
+}
+.routine-card:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+.routine-chevron { color: var(--text-dim); }
+
+/* ---------- Routine detail (inside modal) ---------- */
+.routine-detail { display: flex; flex-direction: column; gap: var(--sp-4); }
+
+.routine-exercise-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+.routine-exercise-item {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+}
+
+.routine-add-row {
+  display: flex;
+  gap: var(--sp-2);
+  align-items: stretch;
+}
+.routine-add-row .select { flex: 1; }
+
+/* ---------- Badge warning ---------- */
+.badge--warn {
+  background: rgba(245,158,11,.15);
+  color: var(--warning);
+}
+
+/* ---------- Forms inside modal ---------- */
+.form-stack { display: flex; flex-direction: column; gap: var(--sp-4); }
+
+.modal-title {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  margin-bottom: var(--sp-4);
+}
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--sp-2);
+  margin-top: var(--sp-5);
+}
+
+.confirm-text { font-size: var(--fs-sm); color: var(--text-muted); line-height: 1.6; }
+.confirm-text strong { color: var(--text); }

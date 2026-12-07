@@ -1,0 +1,107 @@
+/* ============================================================
+   dashboard.css — dashboard page
+   ============================================================ */
+
+.dash-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-4);
+}
+
+@media (min-width: 900px) {
+  .dash-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "latest weight"
+      "muscles muscles";
+  }
+  .dash-latest { grid-area: latest; }
+  .dash-weight { grid-area: weight; }
+  .dash-muscles { grid-area: muscles; }
+}
+
+.dash-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: var(--sp-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+.dash-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+}
+
+/* Latest workout */
+.dash-latest-routine { font-size: var(--fs-md); font-weight: 700; }
+.dash-latest-date { font-size: var(--fs-xs); color: var(--text-muted); }
+.dash-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-2);
+  margin-top: var(--sp-2);
+}
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: var(--sp-3) var(--sp-2);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+}
+.stat-value { font-size: var(--fs-lg); font-weight: 700; color: var(--accent); }
+.stat-label { font-size: var(--fs-xs); color: var(--text-muted); }
+
+/* Body weight */
+.weight-top {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-3);
+}
+.weight-value { font-size: var(--fs-xl); font-weight: 700; }
+.weight-value small { font-size: var(--fs-sm); color: var(--text-muted); font-weight: 500; }
+.weight-date { font-size: var(--fs-xs); color: var(--text-muted); }
+.weight-delta { font-size: var(--fs-sm); font-weight: 600; }
+.delta-up { color: var(--warning); }
+.delta-down { color: var(--accent); }
+.delta-flat { color: var(--text-muted); }
+
+.line-chart {
+  width: 100%;
+  height: 80px;
+  display: block;
+  overflow: visible;
+}
+.chart-empty { font-size: var(--fs-xs); color: var(--text-dim); padding: var(--sp-2) 0; }
+
+/* Muscle groups */
+.muscle-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding: var(--sp-3) 0;
+  border-bottom: 1px solid var(--border);
+}
+.muscle-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.muscle-name { font-size: var(--fs-sm); font-weight: 600; }
+
+.muscle-bars { display: flex; flex-direction: column; gap: var(--sp-2); }
+.muscle-bar-line {
+  display: grid;
+  grid-template-columns: 90px 1fr 52px;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.muscle-bar-label { font-size: var(--fs-xs); color: var(--text-muted); }
+.muscle-bar-value { font-size: var(--fs-xs); font-weight: 600; text-align: right; }
+
+@media (min-width: 900px) {
+  .muscle-bars { flex-direction: row; gap: var(--sp-4); }
+  .muscle-bar-line { flex: 1; }
+}

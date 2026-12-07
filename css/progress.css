@@ -1,0 +1,112 @@
+/* ============================================================
+   progress.css — progress page
+   ============================================================ */
+
+/* ---------- Muscle group overview ---------- */
+#progress-groups { display: flex; flex-direction: column; gap: var(--sp-2); }
+
+.pg-group {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: var(--sp-4);
+}
+.pg-group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-3);
+}
+.pg-group-name { font-size: var(--fs-md); font-weight: 700; }
+.pg-group-count { font-size: var(--fs-xs); color: var(--text-muted); }
+
+.pg-group-bars { display: flex; flex-direction: column; gap: var(--sp-2); }
+.pg-bar-line {
+  display: grid;
+  grid-template-columns: 100px 1fr 64px;
+  align-items: center;
+  gap: var(--sp-3);
+}
+.pg-bar-label { font-size: var(--fs-xs); color: var(--text-muted); }
+.pg-bar-value { font-size: var(--fs-xs); font-weight: 700; text-align: right; }
+
+@media (min-width: 760px) {
+  .pg-group-bars { flex-direction: row; gap: var(--sp-6); }
+  .pg-bar-line { flex: 1; }
+}
+
+/* ---------- Exercise detail ---------- */
+#progress-exercises { display: flex; flex-direction: column; gap: var(--sp-5); }
+
+.pe-group-title {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--text-muted);
+  margin-bottom: var(--sp-2);
+}
+.pe-list { display: flex; flex-direction: column; gap: var(--sp-2); }
+
+.pe-row {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: var(--sp-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+.pe-row-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-2);
+}
+.pe-name { font-size: var(--fs-md); font-weight: 600; }
+.pe-improvement { font-size: var(--fs-sm); font-weight: 700; }
+
+.pe-detail {
+  display: flex;
+  gap: var(--sp-5);
+  flex-wrap: wrap;
+}
+.pe-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--fs-sm);
+}
+.pe-metric-label {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.pe-muted { font-size: var(--fs-xs); color: var(--text-dim); font-style: italic; }
+
+/* Target */
+.pe-target {
+  display: grid;
+  grid-template-columns: auto auto 1fr auto;
+  align-items: center;
+  gap: var(--sp-3);
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--border);
+}
+.pe-target-label {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.pe-target-weight { font-size: var(--fs-sm); font-weight: 600; }
+.pe-target-bar { min-width: 60px; }
+.pe-target-pct { font-size: var(--fs-xs); font-weight: 700; }
+
+@media (max-width: 520px) {
+  .pe-target { grid-template-columns: 1fr auto; row-gap: var(--sp-2); }
+  .pe-target-bar { grid-column: 1 / -1; }
+}
